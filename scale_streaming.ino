@@ -394,7 +394,6 @@ void sendData() {
   gsclient.stop();
   digitalWrite(ONBOARD_LED, LOW);
   delay(3000);
-  
   ESP.restart();
 }
 
