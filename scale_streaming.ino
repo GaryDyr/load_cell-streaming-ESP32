@@ -394,10 +394,9 @@ void sendData() {
   gsclient.stop();
   digitalWrite(ONBOARD_LED, LOW);
   delay(3000);
+  
   ESP.restart();
 }
-
-
 
 void Calibrate_scale(){
   //Calibration sequence depends on LED blink changes. The test ESP32 module, 
@@ -581,10 +580,15 @@ void loop(){
     if (count < 500) {
       wt_value = scale.get_units(3);
       awt = String(wt_value,2); //convert wt to string
+<<<<<<< HEAD
       //should use 
       wts+=awt; 
       wts+=","; 
       //wts = wts + awt + ",";
+=======
+      wts += awt;
+      wts += ",";
+>>>>>>> 13e4c72baae187c06f0d0fc9824552d5fa1fb21d
       //Serial.println(wts);
       currentMillis = millis();
       atime = String((currentMillis - previousMillis)/1000.,2); 
@@ -593,9 +597,14 @@ void loop(){
       Serial.print(atime);
       Serial.print("; ");
       Serial.println(awt);
+<<<<<<< HEAD
       t1+=atime;
       t1+=",";
       //t1 = t1 + atime + ",";
+=======
+      t1 += atime;
+      t1 += ",";
+>>>>>>> 13e4c72baae187c06f0d0fc9824552d5fa1fb21d
       count++;    
     }
   }  
