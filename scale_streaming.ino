@@ -313,8 +313,6 @@ void sendData() {
   }
   Serial.print("connecting to Google Script: ");
   Serial.println(host);
-  delay(3000);
-  ESP.restart(); //reboot the ESP to clear memory for next cycle
   //memory check stuff for testing
   /*
   uint32_t fhp = esp_get_free_heap_size();
@@ -584,15 +582,10 @@ void loop(){
     if (count < 500) {
       wt_value = scale.get_units(3);
       awt = String(wt_value,2); //convert wt to string
-<<<<<<< HEAD
       //should use 
       wts+=awt; 
       wts+=","; 
       //wts = wts + awt + ",";
-=======
-      wts += awt;
-      wts += ",";
->>>>>>> 13e4c72baae187c06f0d0fc9824552d5fa1fb21d
       //Serial.println(wts);
       currentMillis = millis();
       atime = String((currentMillis - previousMillis)/1000.,2); 
@@ -601,14 +594,9 @@ void loop(){
       Serial.print(atime);
       Serial.print("; ");
       Serial.println(awt);
-<<<<<<< HEAD
       t1+=atime;
       t1+=",";
       //t1 = t1 + atime + ",";
-=======
-      t1 += atime;
-      t1 += ",";
->>>>>>> 13e4c72baae187c06f0d0fc9824552d5fa1fb21d
       count++;    
     }
   }  
