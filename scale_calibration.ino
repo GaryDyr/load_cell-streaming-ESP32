@@ -7,9 +7,9 @@
 #include "HX711.h"
 
 HX711 scale;
-
-uint8_t dataPin = 19; //DT
-uint8_t clockPin = 21; //CLK
+//SET FOR UNO; Any digital pins can be used, as long as matched.
+uint8_t dataPin = 6; //DT
+uint8_t clockPin = 5; //SCK
 float wt;
 
 void setup(){
