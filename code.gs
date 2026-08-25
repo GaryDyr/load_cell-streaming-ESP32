@@ -1,4 +1,5 @@
-C++
+// @ts-nocheck
+
 /*
    Works with Scale_ESP32 Google Sheet
    Generates 3 columns/run with up to 500 time, wt pairs.
@@ -14,6 +15,7 @@ C++
    From perspective of ESP32 code, doGet seems counter intuitive to doPost.
    It processes the context stream, in this case only the "status" key, and sends
    response back to the ESP32, hence the doGet().
+   Last update: 08/23/26
 */
 var timeZone = "CST"; //see https://www.timeanddate.com/time/zones/
 var dateTimeFormat = "MM/dd/yyyy HH:mm:ss";
@@ -21,7 +23,7 @@ var column;
 var resultType = "text"; //text"; for testing in web page, set to "html" or set to "text" for ESP return
 
 //Google sheet ID 
-GS_ID = "GetandPlaceYourGoogleSheetIDhere";
+GS_ID = "GET AND PLACE GOOGLE SHEET ID HERE";
 /*
   HOW TO GET FROM SPREADSHEET NAME IN GOOGLE DRIVE:
     var FileIterator = DriveApp.getFilesByName(FileNameString);
@@ -151,10 +153,10 @@ function parseQuery(queryString) {
    //fyi: querysting is everything after exec?
    var pairs =  (queryString[0] === '?' ? queryString.substr(1) : queryString).split('&');
    //Logger.log('query pairs are: ' + pairs);
-    for (var i = 0; i < pairs.length; i++) {
+      for (var i = 0; i < pairs.length; i++) {
        var pair = pairs[i].split('=');
        query[decodeURIComponent(pair[0])] = decodeURIComponent(pair[1] || '');
-    }
+     }
    return query;
 } 
 
@@ -167,12 +169,12 @@ function returnContent(result) {
     var MyHtml = "<!doctype html><html><body><h1>Content returned from script</h1><p>" + result + "</p></body></html>";
     // another example 
     //var MyHtlm = "<!doctype html><html><body><h1>Content returned from script</h1><p>" + result + "</p><p>" + e.parameter.status + "</p></body></html>");
-    HtmlService.createHtmlOutput(MyHtml); 
+    return HtmlService.createHtmlOutput(MyHtml); 
    }    
   if (resultType == "text") {
     //used for sending data back to ESP32
     Logger.log('result is ' + result);
-    ContentService.createTextOutput(result);
+    return ContentService.createTextOutput(result);
    }
  }   
 
